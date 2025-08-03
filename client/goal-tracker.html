@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Goal Tracker - FITLOG</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/dashboard.css">
+</head>
+<body class="bg-light">
+  <!-- Navigation will be loaded by navbar.js -->
+
+  <!-- Main Content -->
+  <div class="container mt-5">
+    <div class="row justify-content-center">
+      <div class="col-lg-8">
+        <!-- Goal Tracker Card -->
+        <div class="card mb-4 shadow-sm border-0">
+          <div class="card-body text-center">
+            <h5 class="mb-3">Set Your Workout Goal</h5>
+            <form id="goalForm" class="row g-2 justify-content-center mb-3">
+              <div class="col-auto">
+                <input type="number" class="form-control" id="goalValue" placeholder="Minutes (e.g. 300)" min="1" required>
+              </div>
+              <div class="col-auto">
+                <button type="submit" class="btn btn-success">Set Goal</button>
+              </div>
+            </form>
+            <div id="goalMessage" class="mb-3"></div>
+            <div class="text-center my-4">
+              <svg id="goalCircle" width="120" height="120">
+                <circle cx="60" cy="60" r="54" stroke="#eee" stroke-width="12" fill="none"/>
+                <circle id="goalProgress" cx="60" cy="60" r="54" stroke="#28a745" stroke-width="12" fill="none"
+                  stroke-dasharray="339.292" stroke-dashoffset="0" stroke-linecap="round" transform="rotate(-90 60 60)"/>
+                <text id="goalText" x="60" y="68" text-anchor="middle" font-size="1.5em" fill="#333">0%</text>
+              </svg>
+              <div id="goalDetails" class="mt-2"></div>
+            </div>
+            <hr/>
+            <h5 class="mb-3 mt-4">Set Your Calorie Goal</h5>
+            <form id="calorieGoalForm" class="row g-2 justify-content-center mb-3">
+              <div class="col-auto">
+                <input type="number" class="form-control" id="calorieGoalValue" placeholder="Calories (e.g. 2000)" min="1" required>
+              </div>
+              <div class="col-auto">
+                <button type="submit" class="btn btn-warning">Set Calorie Goal</button>
+              </div>
+            </form>
+            <div id="calorieGoalMessage" class="mb-3"></div>
+            <div class="text-center my-4">
+              <svg id="calorieGoalCircle" width="120" height="120">
+                <circle cx="60" cy="60" r="54" stroke="#eee" stroke-width="12" fill="none"/>
+                <circle id="calorieGoalProgress" cx="60" cy="60" r="54" stroke="#ffc107" stroke-width="12" fill="none"
+                  stroke-dasharray="339.292" stroke-dashoffset="0" stroke-linecap="round" transform="rotate(-90 60 60)"/>
+                <text id="calorieGoalText" x="60" y="68" text-anchor="middle" font-size="1.5em" fill="#333">0%</text>
+              </svg>
+              <div id="calorieGoalDetails" class="mt-2"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/templates.js"></script>
+  <script src="js/navbar.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/tracker.js"></script>
+  <script>
+    // Load navbar with goal-tracker as active page
+    loadNavbar('goal-tracker');
+  </script>
+</body>
+</html> 
